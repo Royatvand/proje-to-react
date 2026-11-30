@@ -1,6 +1,10 @@
 import { Route, Routes } from "react-router-dom";
-import Home from './pages/home/home.tsx';
+
 import Header from "./components/header/header.tsx";
+
+import Home from './pages/home/home';
+import Store from "./pages/store/store.tsx";
+
 
 function App() {
   return (
@@ -8,8 +12,8 @@ function App() {
     <>
     <Header/>
     <Routes>
-      <Route path='/home' Component={<Home/>}/>
-      
+      <Route path='/' element={<Home/>}/>
+      <Route path="/store" element={<Store/>}/>  
     </Routes>
 
     </>
