@@ -1,8 +1,8 @@
 // import { useParams } from "react-router-dom";
 import Container from "../../components/container/container";
-
+import Button from "../../components/button/button.tsx";
 function Product() {
-//   const params = useParams();
+  //   const params = useParams();
   return (
     <div>
       <h1>
@@ -19,12 +19,10 @@ function Product() {
               </div>
             </div>
             <div className=" w-24 col-span-2 p-4 bg-sky-200">
-              <img src="" alt="" className="rounded" />
+              <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=500" alt="" className="rounded" />
             </div>
 
-            <div>
-              <button>add to cart</button>
-            </div>
+            <Button variant="primary" className="mt-2 w-full !py-4" >ADD TO CART</Button>
           </div>
         </Container>
       </h1>
