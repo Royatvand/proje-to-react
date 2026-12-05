@@ -22,7 +22,7 @@ function Product() {
               <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=500" alt="" className="rounded" />
             </div>
 
-            <Button variant="primary" className="mt-2 w-full !py-4" >ADD TO CART</Button>
+            <Button variant="primary" className="mt-2 w-full py-4" >ADD TO CART</Button>
           </div>
         </Container>
       </h1>
