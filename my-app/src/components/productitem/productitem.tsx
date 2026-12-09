@@ -1,14 +1,20 @@
-function Productitem() {
+import type { IProductRating } from "../../types/servers";
+
+
+type TProductitem = IProductRating
+
+
+function Productitem({title,price,description , image}:TProductitem) {
   return (
     <div className="shadow  border rounded pb-2">
-      <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=500" alt="" className="rounded-t" />
-      <div className="flex justify-content-between flex-row-reverse px-4 mt-2">
-        <h3>عنوان محصول </h3>
-        <span>55$</span>
+      <img src={image} alt="" className="rounded-t" />
+      <div className="flex justify-content-between  px-4 mt-2">
+        <h3 className="line-clamp-1 font-bold w-52"> {title} </h3>
+        <span className="font-bold">{price}$</span>
       </div>
       <div className="px-4 mt-1">
-        <p className="line-clamp-2 text-right">
-         لورم این یک تست می باشد  صرفا  فقط یه تست همین بس بمولا  یووو  یوووو یووووو 
+        <p className="line-clamp-2 text-left text-gray-400">
+            {description}
         </p>
       </div>
     </div>
