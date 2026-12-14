@@ -1,4 +1,4 @@
-// import { useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import Container from "../../components/container/container";
 import Button from "../../components/button/button.tsx";
 import { useEffect } from "react";
@@ -13,7 +13,7 @@ function Product() {
       setProduct(data)
     });
        
-   }, []);
+   }, [params.id]);
   return (
     <div>
       <h1>
