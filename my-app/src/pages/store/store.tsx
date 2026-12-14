@@ -3,10 +3,10 @@ import Container from "../../components/container/container";
 import Productitem from "../../components/productitem/productitem";
 import { Link } from "react-router-dom";
 import { getProduct } from "../../services/api";
-import type { IProductRating } from "../../types/servers";
+import type { IProduct } from "../../types/servers";
 
 function Store() { 
-  const [Products, setProducts] = useState<IProductRating[]>([])
+  const [Products, setProducts] = useState<IProduct[]>([])
   useEffect(()=>{
       getProduct().then(result=>{
           setProducts(result)
