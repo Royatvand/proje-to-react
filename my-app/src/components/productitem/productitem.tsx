@@ -1,7 +1,6 @@
+import type { IProduct } from "../../types/servers";
 
-import type { IProductRating } from "../../types/servers";
-
-type TProductitem = IProductRating;
+type TProductitem = IProduct;
 
 function Productitem({ title, price, description, image }: TProductitem) {
   return (
