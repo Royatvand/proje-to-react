@@ -1,9 +1,8 @@
-
 import { createContext, useState, type ReactNode } from "react";
-import type { IProductRating } from "../types/servers";
+import type { IProduct } from "../types/servers";
 
 interface ShoppingCartContextType {
-    cartitems: IProductRating[];
+    cartitems: IProduct[];
 }
 
 interface ShoppingCartProviderProps {
@@ -15,7 +14,7 @@ export const ShoppingCartContext = createContext<ShoppingCartContextType>({
 });
 
 export function ShoppingCartProvider({ children }: ShoppingCartProviderProps) {
-    const [cartitems, SetCartitems] = useState<IProductRating[]>([]);
+    const [cartitems] = useState<IProduct[]>([]);
 
     return (
         <ShoppingCartContext.Provider value={{ cartitems }}>
