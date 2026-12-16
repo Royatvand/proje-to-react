@@ -7,8 +7,8 @@ import { ShoppingCartContext } from '../../context/ShoppingCartContext';
 
 function Cart() {
 
-  const { cartitems } = useContext(ShoppingCartContext);
-
+  const {  cartitems  } = useContext(ShoppingCartContext);
+    
   return (
     <div>
       <Container>

@@ -5,7 +5,7 @@ interface ShoppingCartContextType {
     cartitems: IProduct[];
 }
 
-interface ShoppingCartProviderProps {
+interface ShoppingCartProvider {
     children: ReactNode;
 }
 
@@ -13,7 +13,7 @@ export const ShoppingCartContext = createContext<ShoppingCartContextType>({
     cartitems: []
 });
 
-export function ShoppingCartProvider({ children }: ShoppingCartProviderProps) {
+export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
     const [cartitems] = useState<IProduct[]>([]);
 
     return (
