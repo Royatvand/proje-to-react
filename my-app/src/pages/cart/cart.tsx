@@ -1,13 +1,15 @@
 
-import { useContext } from 'react';
+
 import Button from '../../components/button/button';
-import Cartitem from '../../components/cartitem/cartitem';
+import { useShoppingCartContext } from '../../context/ShoppingCartContext';
+
 import Container from './../../components/container/container';
-import { ShoppingCartContext } from '../../context/ShoppingCartContext';
+
+
 
 function Cart() {
 
-  const {  cartitems  } = useContext(ShoppingCartContext);
+  const {  cartitems } = useShoppingCartContext();
     
   return (
     <div>
