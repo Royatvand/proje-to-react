@@ -5,9 +5,12 @@ import { useEffect } from "react";
 import { singleProduct } from "../../services/api.ts";
 import { useState } from 'react';
 import type { IProduct  } from "../../types/servers.ts";
+import { useShoppingCartContext } from "../../context/ShoppingCartContext.tsx";
 function Product() {
    const params = useParams<{id:string}>();
    const [product, setProduct] = useState<IProduct>()
+const{handelIncreaseProductQty}=useShoppingCartContext();
+
    useEffect(() => {
     singleProduct(params.id as string).then((data)=>{
       setProduct(data)
@@ -32,7 +35,7 @@ function Product() {
               <img src= {product?.image} alt="" className="rounded" />
             </div>
 
-            <Button variant="primary" className="mt-2 w-full py-4" >ADD TO CART</Button>
+            <Button onClick={()=>handelIncreaseProductQty(parseInt(params.id as string))} variant="primary" className="mt-2 w-full py-4" >ADD TO CART</Button>
           </div>
         </Container>
       </h1>
