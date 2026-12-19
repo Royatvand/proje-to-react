@@ -47,11 +47,11 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
     };
 
 
-    const handelDecraseProductQty =(id:number)=>{
-        setCartItems(currentitems=>{
-            let selectedItem = currentitems.find((item)=>item.id==id);
-            if(selectreditem?.qty ===1){
-                retuen currentitems.filter(item => item.id !==id)
+    const handelDecraseProductQty = (id: number) => {
+        setCartItems(currentItems => {
+            const selectedItem = currentItems.find(item => item.id === id);
+            if (selectedItem?.qty === 1) {
+                return currentItems.filter(item => item.id !== id);
             }
             else {
                 return currentItems.map(item => {
@@ -65,11 +65,11 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
                     }
                 });
             }
-        })
-    }
+        });
+    };
 
     return (
-        <ShoppingCartContext.Provider value={{ cartitems, handelIncreaseProductQty , handelDecraseProductQty }}>
+        <ShoppingCartContext.Provider value={{ cartitems, handelIncreaseProductQty, handelDecraseProductQty }}>
             {children}
         </ShoppingCartContext.Provider>
     );
