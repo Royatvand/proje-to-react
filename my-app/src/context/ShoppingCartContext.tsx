@@ -12,6 +12,7 @@ interface CartItem {
 interface ShoppingCartContext {
     cartitems: CartItem[];
     handelIncreaseProductQty: (id: number) => void
+    handelDecraseProductQty: (id: number) => void
 }
 
 export const ShoppingCartContext = createContext({} as ShoppingCartContext);
@@ -45,8 +46,30 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
         });
     };
 
+
+    const handelDecraseProductQty =(id:number)=>{
+        setCartItems(currentitems=>{
+            let selectedItem = currentitems.find((item)=>item.id==id);
+            if(selectreditem?.qty ===1){
+                retuen currentitems.filter(item => item.id !==id)
+            }
+            else {
+                return currentItems.map(item => {
+                    if (item.id === id) {
+                        return {
+                            ...item,
+                            qty: item.qty - 1
+                        };
+                    } else {
+                        return item;
+                    }
+                });
+            }
+        })
+    }
+
     return (
-        <ShoppingCartContext.Provider value={{ cartitems, handelIncreaseProductQty }}>
+        <ShoppingCartContext.Provider value={{ cartitems, handelIncreaseProductQty , handelDecraseProductQty }}>
             {children}
         </ShoppingCartContext.Provider>
     );

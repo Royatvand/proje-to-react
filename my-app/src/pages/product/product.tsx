@@ -9,7 +9,7 @@ import { useShoppingCartContext } from "../../context/ShoppingCartContext.tsx";
 function Product() {
    const params = useParams<{id:string}>();
    const [product, setProduct] = useState<IProduct>()
-const{handelIncreaseProductQty}=useShoppingCartContext();
+const{handelDecraseProductQty,handelIncreaseProductQty}=useShoppingCartContext();
 
    useEffect(() => {
     singleProduct(params.id as string).then((data)=>{
@@ -36,6 +36,14 @@ const{handelIncreaseProductQty}=useShoppingCartContext();
             </div>
 
             <Button onClick={()=>handelIncreaseProductQty(parseInt(params.id as string))} variant="primary" className="mt-2 w-full py-4" >ADD TO CART</Button>
+
+
+            
+            <Button variant="primary" className="mt-2 w-full py-4"
+            
+            onClick={()=>handelDecraseProductQty(parseInt(params.id as string)))}>   -  </Button>
+
+
           </div>
         </Container>
       </h1>
