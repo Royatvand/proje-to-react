@@ -5,7 +5,7 @@ function Cartitem() {
     <div>
       <div className="flex flex-row-reverse mt-4 border-b pb-2 ">
         <img
-          src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=500"
+          src="https://images.pexels.com/photos/6046205/pexels-photo-6046205.jpeg?auto=compress&dpr=1&h=750&w=1260"
           alt=""
           className="rounded w-28"
         />
