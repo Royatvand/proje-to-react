@@ -13,7 +13,7 @@ function Cartitem() {
           <h3 className="text-right">عنوان محصول </h3>
           <div className="mt-2">
             <Button className="mr-2" variant="danger">
-              remmove
+              remove
             </Button>
             <Button variant="primary">+</Button>
             <span className="mx-2">{4}</span>
