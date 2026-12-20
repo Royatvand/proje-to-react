@@ -17,7 +17,7 @@ interface ShoppingCartContext {
   handleDecreaseProductQty: (id: number) => void;
   getProductQty: (id: number) => number;
   handelRemoveProduct: (id: number) => void;
-  cartQty:number;
+  cartQty: number;
 }
 
 export const ShoppingCartContext = createContext({} as ShoppingCartContext);
@@ -76,10 +76,12 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
   };
 
   const handelRemoveProduct = (id: number) => {
-    setCartItems((currentItem) => currnetItems.filter((item) => item.id != id));
+    setCartItems((currentItems) =>
+      currentItems.filter((item) => item.id !== id),
+    );
   };
 
-  const cartQty = cartitems.reduce((totalQty,item )=>totalQty +item.qty, 0)
+  const cartQty = cartitems.reduce((totalQty, item) => totalQty + item.qty, 0);
   return (
     <ShoppingCartContext.Provider
       value={{
