@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
+
 interface ShoppingCartProvider {
     children: ReactNode;
 }
@@ -7,18 +8,19 @@ interface CartItem {
     id: number,
     qty: number
 }
-//qty میشه تعداد محصول که ما توی سبد خرید داریم 
-//زمانی که بخایم از یه  فانکشن چند تا جا  استفاده کنیم از  یوز  کانتکس استفاده  میکنیم  
+
+//qty میشه تعداد محصول که ما توی سبد خرید داریم
+//زمانی که بخایم از یه فانکشن چند تا جا استفاده کنیم از یوز کانتکس استفاده میکنیم
 interface ShoppingCartContext {
     cartitems: CartItem[];
-    handelIncreaseProductQty: (id: number) => void
-    handelDecraseProductQty: (id: number) => void
+    handleIncreaseProductQty: (id: number) => void
+    handleDecreaseProductQty: (id: number) => void
     getProductQty: (id: number) => number
 }
 
 export const ShoppingCartContext = createContext({} as ShoppingCartContext);
 
-//کاستوم  هوک
+//کاستوم هوک
 export const useShoppingCartContext = () => {
     return useContext(ShoppingCartContext)
 }
@@ -26,7 +28,7 @@ export const useShoppingCartContext = () => {
 export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
     const [cartitems, setCartItems] = useState<CartItem[]>([]);
 
-    const handelIncreaseProductQty = (id: number) => {
+    const handleIncreaseProductQty = (id: number) => {
         setCartItems(currentItems => {
             const selectedItem = currentItems.find(item => item.id === id);
 
@@ -47,8 +49,7 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
         });
     };
 
-
-    const handelDecraseProductQty = (id: number) => {
+    const handleDecreaseProductQty = (id: number) => {
         setCartItems(currentItems => {
             const selectedItem = currentItems.find(item => item.id === id);
             if (selectedItem?.qty === 1) {
@@ -69,14 +70,12 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
         });
     };
 
-    const getProductQty(id: number)=>{
-       return cartitems.find(item=>item.id===id)?.qty || 0 
-        
-    }
-
+    const getProductQty = (id: number) => {
+        return cartitems.find(item => item.id === id)?.qty || 0;
+    };
 
     return (
-        <ShoppingCartContext.Provider value={{ cartitems, handelIncreaseProductQty, handelDecraseProductQty ,getProductQty }}>
+        <ShoppingCartContext.Provider value={{ cartitems, handleIncreaseProductQty, handleDecreaseProductQty, getProductQty }}>
             {children}
         </ShoppingCartContext.Provider>
     );
