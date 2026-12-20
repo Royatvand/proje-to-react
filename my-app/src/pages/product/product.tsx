@@ -13,6 +13,7 @@ function Product() {
   const {
     handleDecreaseProductQty,
     handleIncreaseProductQty,
+    handelRemoveProduct,
     getProductQty
   } = useShoppingCartContext();
 
@@ -53,6 +54,7 @@ function Product() {
                 <span className="flex justify-content-center items-center">
                   {getProductQty(parseInt(params.id as string))}
                 </span>
+                
                 <div className="grid grid-cols-3">
                   <Button
                     onClick={() => handleIncreaseProductQty(parseInt(params.id as string))}
@@ -68,6 +70,14 @@ function Product() {
                     onClick={() => handleDecreaseProductQty(parseInt(params.id as string))}
                   >
                     -
+                  </Button>
+
+                     <Button
+                    variant="danger"
+                    className="mt-2 w-full py-4"
+                    onClick={ ()=>handelRemoveProduct(params.id as string))}
+                  >
+                    حذف
                   </Button>
                 </div>
               </>
