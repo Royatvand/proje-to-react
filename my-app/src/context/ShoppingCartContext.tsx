@@ -1,3 +1,4 @@
+
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 interface ShoppingCartProvider {
@@ -9,20 +10,21 @@ interface CartItem {
   qty: number;
 }
 
-//qty میشه تعداد محصول که ما توی سبد خرید داریم
-//زمانی که بخایم از یه فانکشن چند تا جا استفاده کنیم از یوز کانتکس استفاده میکنیم
+// qty میشه تعداد محصولی که ما توی سبد خرید داریم
+// زمانی که بخوایم از یه فانکشن چند جا استفاده کنیم از useContext استفاده می‌کنیم
+
 interface ShoppingCartContext {
   cartitems: CartItem[];
   handleIncreaseProductQty: (id: number) => void;
   handleDecreaseProductQty: (id: number) => void;
   getProductQty: (id: number) => number;
   handelRemoveProduct: (id: number) => void;
-  cartQty:number;
+  cartQty: number;
 }
 
 export const ShoppingCartContext = createContext({} as ShoppingCartContext);
 
-//کاستوم هوک
+// کاستوم هوک
 export const useShoppingCartContext = () => {
   return useContext(ShoppingCartContext);
 };
@@ -54,6 +56,7 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
   const handleDecreaseProductQty = (id: number) => {
     setCartItems((currentItems) => {
       const selectedItem = currentItems.find((item) => item.id === id);
+
       if (selectedItem?.qty === 1) {
         return currentItems.filter((item) => item.id !== id);
       } else {
@@ -76,10 +79,16 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
   };
 
   const handelRemoveProduct = (id: number) => {
-    setCartItems((currentItem) => currnetItems.filter((item) => item.id != id));
+    setCartItems((currentItems) =>
+      currentItems.filter((item) => item.id !== id)
+    );
   };
 
-  const cartQty = cartitems.reduce((totalQty,item )=>totalQty +item.qty, 0)
+  const cartQty = cartitems.reduce(
+    (totalQty, item) => totalQty + item.qty,
+    0
+  );
+
   return (
     <ShoppingCartContext.Provider
       value={{
