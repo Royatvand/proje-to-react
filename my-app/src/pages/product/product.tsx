@@ -72,7 +72,7 @@ function Product() {
                     -
                   </Button>
 
-                     <Button
+                  <Button
                     variant="danger"
                     className="mt-2 w-full py-4"
                     onClick={() => handelRemoveProduct(parseInt(params.id as string))}
