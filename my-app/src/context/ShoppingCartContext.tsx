@@ -1,4 +1,3 @@
-
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 interface ShoppingCartProvider {
@@ -80,15 +79,15 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
 
   const handelRemoveProduct = (id: number) => {
     setCartItems((currentItems) =>
-setCartItems((currentItems) =>
-  currentItems.filter((item) => item.id !== id)
-);
-};
+      currentItems.filter((item) => item.id !== id)
+    );
+  };
 
-const cartQty = cartitems.reduce(
-  (totalQty, item) => totalQty + item.qty,
-  0
-);
+  const cartQty = cartitems.reduce(
+    (totalQty, item) => totalQty + item.qty,
+    0
+  );
+
   return (
     <ShoppingCartContext.Provider
       value={{
