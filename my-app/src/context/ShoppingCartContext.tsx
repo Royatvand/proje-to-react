@@ -13,6 +13,7 @@ interface ShoppingCartContext {
     cartitems: CartItem[];
     handelIncreaseProductQty: (id: number) => void
     handelDecraseProductQty: (id: number) => void
+    getProductQty: (id: number) => number
 }
 
 export const ShoppingCartContext = createContext({} as ShoppingCartContext);
@@ -68,8 +69,14 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
         });
     };
 
+    const getProductQty(id: number)=>{
+       return cartitems.find(item=>item.id===id)?.qty || 0 
+        
+    }
+
+
     return (
-        <ShoppingCartContext.Provider value={{ cartitems, handelIncreaseProductQty, handelDecraseProductQty }}>
+        <ShoppingCartContext.Provider value={{ cartitems, handelIncreaseProductQty, handelDecraseProductQty ,getProductQty }}>
             {children}
         </ShoppingCartContext.Provider>
     );

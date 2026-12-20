@@ -37,11 +37,21 @@ const{handelDecraseProductQty,handelIncreaseProductQty}=useShoppingCartContext()
 
             <Button onClick={()=>handelIncreaseProductQty(parseInt(params.id as string))} variant="primary" className="mt-2 w-full py-4" >ADD TO CART</Button>
 
+          {
+          getProductQty(parseInt(params.id as string)) === 0 ? <Button onClick={()=>handelIncreaseProductQty(parseInt(params.id as string))} variant="primary" className="mt-2 w-full py-4" >ADD TO CART</Button>
+          
+          :
+            <span className="flex justify-content-center items-center">getProductQty(parseInt(params.id as string)) </span> 
+          <div className="grid grid-cols-3">
+             <Button onClick={()=>handelIncreaseProductQty(parseInt(params.id as string))} variant="primary" className="mt-2 w-full py-4" > + </Button>
 
             
-            <Button variant="primary" className="mt-2 w-full py-4"
+             <Button variant="primary" className="mt-2 w-full py-4"
             
-            onClick={()=>handelDecraseProductQty(parseInt(params.id as string)))}>   -  </Button>
+            onClick={()=>handelDecraseProductQty(parseInt(params.id as string))}> -  </Button></div>
+          } 
+            
+           
 
 
           </div>
