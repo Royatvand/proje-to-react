@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { useLocalSrorage } from "../hooks/useLocalStorage";
 
 interface ShoppingCartProvider {
   children: ReactNode;
@@ -23,6 +24,7 @@ interface ShoppingCartContext {
 
 export const ShoppingCartContext = createContext({} as ShoppingCartContext);
 
+const [cartItems , setCartItems] = useLocalSrorage<CartItem[]>("cartitems",[])
 // کاستوم هوک
 export const useShoppingCartContext = () => {
   return useContext(ShoppingCartContext);
