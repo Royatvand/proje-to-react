@@ -1,17 +1,26 @@
-import { useState } from "react"
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
-export function useLocalSrorage<T> (key:string , initialvalue :T){
-    const [value, setValue] = useState<T >(){
-        let localCart = localStorage.getItem("cartItems");
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T,
+): [T, Dispatch<SetStateAction<T>>] {
+  const [value, setValue] = useState<T>(() => {
+    const storedValue = window.localStorage.getItem(key);
 
-        if(localCart != null)return Json.parse(localCart);
-        else{
-            return initialvalue;
-        }
+    if (storedValue === null) {
+      return initialValue;
     }
 
-    useEffect((=>{
-        localStorage.setItem(Key,json.stringfy(value))
-    },[keey,value]))
-    retuen [value , setVauel] as [typeof , typeof setvalude]
+    try {
+      return JSON.parse(storedValue) as T;
+    } catch {
+      return initialValue;
+    }
+  });
+
+  useEffect(() => {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  }, [key, value]);
+
+  return [value, setValue];
 }

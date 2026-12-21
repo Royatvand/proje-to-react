@@ -1,5 +1,5 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import { useLocalSrorage } from "../hooks/useLocalStorage";
+import { createContext, useContext, type ReactNode } from "react";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 interface ShoppingCartProvider {
   children: ReactNode;
@@ -24,33 +24,25 @@ interface ShoppingCartContext {
 
 export const ShoppingCartContext = createContext({} as ShoppingCartContext);
 
-const [cartItems , setCartItems] = useLocalSrorage<CartItem[]>("cartitems",[])
 // کاستوم هوک
 export const useShoppingCartContext = () => {
   return useContext(ShoppingCartContext);
 };
 
 export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
-  const [cartitems, setCartItems] = useState<CartItem[]>([]);
+  const [cartitems, setCartItems] = useLocalStorage<CartItem[]>("cartitems", []);
 
   const handleIncreaseProductQty = (id: number) => {
     setCartItems((currentItems) => {
       const selectedItem = currentItems.find((item) => item.id === id);
 
       if (selectedItem == null) {
-        return [...currentItems, { id: id, qty: 1 }];
-      } else {
-        return currentItems.map((item) => {
-          if (item.id === id) {
-            return {
-              ...item,
-              qty: item.qty + 1,
-            };
-          } else {
-            return item;
-          }
-        });
+        return [...currentItems, { id, qty: 1 }];
       }
+
+      return currentItems.map((item) =>
+        item.id === id ? { ...item, qty: item.qty + 1 } : item
+      );
     });
   };
 
@@ -58,20 +50,17 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
     setCartItems((currentItems) => {
       const selectedItem = currentItems.find((item) => item.id === id);
 
-      if (selectedItem?.qty === 1) {
-        return currentItems.filter((item) => item.id !== id);
-      } else {
-        return currentItems.map((item) => {
-          if (item.id === id) {
-            return {
-              ...item,
-              qty: item.qty - 1,
-            };
-          } else {
-            return item;
-          }
-        });
+      if (selectedItem == null) {
+        return currentItems;
       }
+
+      if (selectedItem.qty === 1) {
+        return currentItems.filter((item) => item.id !== id);
+      }
+
+      return currentItems.map((item) =>
+        item.id === id ? { ...item, qty: item.qty - 1 } : item
+      );
     });
   };
 
