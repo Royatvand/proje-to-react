@@ -1,17 +1,21 @@
 import Button from '../../components/button/button';
 import Cartitem from '../../components/cartitem/cartitem';
+import { useShoppingCartContext } from '../../context/ShoppingCartContext';
 import Container from './../../components/container/container';
 
 function Cart() {
+  const {cartItems} = useShoppingCartContext();
   return (
     <div>
       <Container>
         <div>
           <div>
-            <Cartitem />
-            <Cartitem />
-            <Cartitem />
-            <Cartitem />
+            {
+            Cartitem.map(item=>(
+              <Cartitem {...item} />
+            ))
+            } 
+            
           </div>
 
           <div className='bg-gray-600 p-6'>
