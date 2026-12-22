@@ -6,6 +6,8 @@ import Layout from "./components/layout/Layout.tsx";
 import Product from "./pages/product/product.tsx";
 import Cart from "./pages/cart/cart.tsx";
 import { ShoppingCartProvider } from "./context/ShoppingCartContext.tsx";
+import PrivateRoute from "./components/PrivateRoute/PrivateRoute.tsx";
+import login from './pages/login/login';
 
 function App() {
   return (
@@ -15,6 +17,13 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/store" element={<Store />} />
           <Route path="/product/:id" element={<Product />} />
+
+          <Route path="/login" element={<login/>}/>
+
+            <Route element={<PrivateRoute/>}>
+              <Route path='/cart' element={<Cart/>}/>
+              
+            </Route>
           <Route path="/cart" element={<Cart />} />
         </Routes>
       </Layout>

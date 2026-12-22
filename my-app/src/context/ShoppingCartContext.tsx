@@ -20,6 +20,9 @@ interface ShoppingCartContext {
   getProductQty: (id: number) => number;
   handelRemoveProduct: (id: number) => void;
   cartQty: number;
+  isLogin: boolean;
+  handelLogin : ()=> void;
+  handelLogout  : ()=> void;
 }
 
 export const ShoppingCartContext = createContext({} as ShoppingCartContext);
@@ -79,6 +82,16 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
     0
   );
 
+  const [isLogin, setIsLogin] = useState(false)
+
+  const handelLogin = ()>{
+    setIsLogin(true)
+  }
+
+    const handelLogout = ()>{
+    setIsLogin(false)
+  }
+
   return (
     <ShoppingCartContext.Provider
       value={{
@@ -87,7 +100,9 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
         handleDecreaseProductQty,
         getProductQty,
         handelRemoveProduct,
+        handelLogout,
         cartQty,
+        isLogin,
       }}
     >
       {children}
