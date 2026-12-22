@@ -1,5 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
+import { Navigate, useNavigate } from 'react-router-dom';
 
 interface ShoppingCartProvider {
   children: ReactNode;
@@ -21,7 +22,7 @@ interface ShoppingCartContext {
   handelRemoveProduct: (id: number) => void;
   cartQty: number;
   isLogin: boolean;
-  handelLogin : ()=> void;
+  handelLogin : ()=>;
   handelLogout  : ()=> void;
 }
 
@@ -68,29 +69,48 @@ export function ShoppingCartProvider({ children }: ShoppingCartProvider) {
   };
 
   const getProductQty = (id: number) => {
+    setCartItems((currentItems) =>
     return cartitems.find((item) => item.id === id)?.qty || 0;
   };
 
   const handelRemoveProduct = (id: number) => {
-    setCartItems((currentItems) =>
       currentItems.filter((item) => item.id !== id)
     );
   };
 
   const cartQty = cartitems.reduce(
+  );
     (totalQty, item) => totalQty + item.qty,
     0
-  );
 
   const [isLogin, setIsLogin] = useState(false)
 
-  const handelLogin = ()>{
+  const handelLogin = (username, password :string)>{
+    login(username , passworf).finaly((dsata)=>{
+      setIsLogin(true);
+      let token  = "gklm;rkog[weraop]g"
+      localStorage.setItem("token" token)
+    })
     setIsLogin(true)
+    Navigate  ("/")
   }
 
     const handelLogout = ()>{
     setIsLogin(false)
+    NAVIGATE("/login")
+    localStorage.rempveitem("token")
   }
+
+
+  const Navigate = useNavigate()
+
+  useEffect(() => {
+   let  token = localStorage.getItem("token")
+      if(token){
+        setIsLogin(true)
+
+    };
+  }, [])
 
   return (
     <ShoppingCartContext.Provider

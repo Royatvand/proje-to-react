@@ -14,7 +14,7 @@ function Cartitem({ id, qty }: ICartitem) {
   const {
     handleDecreaseProductQty,
     handleIncreaseProductQty,
-    handelRemoveProduct
+    handelRemoveProduct,
   } = useShoppingCartContext();
 
   useEffect(() => {

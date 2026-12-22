@@ -35,3 +35,20 @@ export async function singleProduct(id:string | number){
     return data;
     
 }
+
+
+
+
+export async function login(id:string password: number){
+    const {data} = await client({
+        method : "post"
+        url : "/login"
+        data:{
+            username,
+            password,
+        }
+    });
+
+    return data;
+    
+}
